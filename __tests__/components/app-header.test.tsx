@@ -1,13 +1,15 @@
-import renderer from 'react-test-renderer';
+import renderer, { act } from 'react-test-renderer';
 
 import AppHeader from '../../components/app-header';
 
 describe('<AppHeader />', () => {
-	it('should be render', () => {
-		const tree = renderer
-			.create(<AppHeader />)
-			.toJSON() as renderer.ReactTestRendererJSON;
+	it('should be render', async () => {
+		let tree!: renderer.ReactTestRenderer;
 
-		expect(tree).toMatchSnapshot();
+		await act(async () => {
+			tree = renderer.create(<AppHeader />);
+		});
+
+		expect(tree.toJSON()).toMatchSnapshot();
 	});
 });

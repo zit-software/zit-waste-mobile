@@ -1,0 +1,5 @@
+pnpm-lock.yaml
+CHANGELOG.md
+coverage/
+dist/
+node_modules/

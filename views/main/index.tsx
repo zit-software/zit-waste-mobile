@@ -1,4 +1,4 @@
-import { CameraCapturedPicture, CameraType } from 'expo-camera';
+import { type CameraType } from 'expo-camera';
 import { useRef, useState } from 'react';
 import { Alert, ImageURISource, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -11,7 +11,7 @@ import wasteService, { DetectionResponse } from '../../services/waste.service';
 import resizeImage from '../../utils/resizeImage';
 
 export default function MainView() {
-	const [cameraType, setCameraType] = useState(CameraType.back);
+	const [cameraType, setCameraType] = useState<CameraType>('back');
 	const [photo, setPhoto] = useState<ImageURISource | null>();
 	const [isOpenPredictModal, setIsOpenPredictModal] = useState(false);
 	const [isPrediction, setIsPrediction] = useState(false);
@@ -20,12 +20,10 @@ export default function MainView() {
 	const [isTakingPicture, setIsTakingPicture] = useState(false);
 	const [predictError, setPredictError] = useState<string | null>();
 
-	const cameraRef = useRef<AppCameraRef | null>();
+	const cameraRef = useRef<AppCameraRef | null>(null);
 
 	function toggleCameraType() {
-		setCameraType((current) =>
-			current === CameraType.back ? CameraType.front : CameraType.back,
-		);
+		setCameraType((current) => (current === 'back' ? 'front' : 'back'));
 	}
 
 	const takePicture = async () => {

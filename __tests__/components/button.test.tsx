@@ -1,6 +1,17 @@
-import renderer from 'react-test-renderer';
+import React from 'react';
+import renderer, { act } from 'react-test-renderer';
 
 import Button, { ButtonProps } from '../../components/button';
+
+async function render(element: React.ReactElement) {
+	let tree!: renderer.ReactTestRenderer;
+
+	await act(async () => {
+		tree = renderer.create(element);
+	});
+
+	return tree;
+}
 
 describe('<Button />', () => {
 	let defaultProps: ButtonProps;
@@ -11,34 +22,32 @@ describe('<Button />', () => {
 		};
 	});
 
-	it('should be render', () => {
-		const tree = renderer
-			.create(<Button {...defaultProps} />)
-			.toJSON() as renderer.ReactTestRendererJSON;
+	it('should be render', async () => {
+		const tree = await render(<Button {...defaultProps} />);
 
-		expect(tree).toMatchSnapshot();
+		expect(tree.toJSON()).toMatchSnapshot();
 	});
 
-	it('should be render with icon', () => {
-		const tree = renderer
-			.create(<Button {...defaultProps} icon='icon' />)
-			.toJSON() as renderer.ReactTestRendererJSON;
+	it('should be render with icon', async () => {
+		const tree = await render(<Button {...defaultProps} icon='icon' />);
 
-		expect(tree).toMatchSnapshot();
+		expect(tree.toJSON()).toMatchSnapshot();
 	});
 
-	it('should pressable', () => {
+	it('should pressable', async () => {
 		let pressed = false;
 
 		function handlePress() {
 			pressed = true;
 		}
 
-		const tree = renderer.create(
+		const tree = await render(
 			<Button {...defaultProps} onPress={handlePress} />,
 		);
 
-		tree.root.props.onPress();
+		await act(async () => {
+			tree.root.props.onPress();
+		});
 
 		expect(pressed).toBeTruthy();
 	});

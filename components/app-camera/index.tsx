@@ -1,5 +1,5 @@
 import { MaterialIcons } from '@expo/vector-icons';
-import { Camera, CameraType } from 'expo-camera';
+import { CameraView, type CameraType, useCameraPermissions } from 'expo-camera';
 import { forwardRef, useEffect, useMemo, useRef } from 'react';
 import {
 	ActivityIndicator,
@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import Button from '../button';
 
-export type AppCameraRef = Camera;
+export type AppCameraRef = CameraView;
 
 export interface AppCameraProps {
 	type?: CameraType;
@@ -19,10 +19,10 @@ export interface AppCameraProps {
 }
 
 export function _AppCamera(
-	{ type = CameraType.back, loading }: AppCameraProps,
+	{ type = 'back', loading }: AppCameraProps,
 	cameraRef: React.Ref<AppCameraRef>,
 ) {
-	const [permission, requestPermission] = Camera.useCameraPermissions();
+	const [permission, requestPermission] = useCameraPermissions();
 
 	const flipAnimate = useRef(new Animated.Value(0)).current;
 	const flip = flipAnimate.interpolate({
@@ -112,7 +112,7 @@ export function _AppCamera(
 					},
 				]}
 			>
-				<Camera
+				<CameraView
 					style={[
 						{
 							width: cameraWidth,
@@ -120,7 +120,7 @@ export function _AppCamera(
 							justifyContent: 'center',
 						},
 					]}
-					type={type}
+					facing={type}
 					ref={cameraRef}
 					ratio='4:3'
 				>
@@ -129,7 +129,7 @@ export function _AppCamera(
 						color='#fff'
 						animating={loading}
 					/>
-				</Camera>
+				</CameraView>
 			</Animated.View>
 		</Animated.View>
 	);

@@ -18,7 +18,11 @@ exports[`<AppHeader /> should be render 1`] = `
     }
   >
     <Image
-      source={1}
+      source={
+        {
+          "testUri": "../../../../../../assets/icon.png",
+        }
+      }
       style={
         {
           "height": 45,

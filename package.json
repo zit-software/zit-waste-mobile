@@ -27,6 +27,7 @@
 		"expo-asset": "~58.0.0",
 		"expo-camera": "~58.0.0",
 		"expo-dev-client": "~58.0.0",
+		"expo-font": "~58.0.12",
 		"expo-image-manipulator": "~58.0.0",
 		"expo-insights": "~58.0.0",
 		"expo-network": "~58.0.0",
@@ -53,14 +54,12 @@
 		"@types/react-test-renderer": "^19.0.0",
 		"husky": "^9.1.6",
 		"patch-package": "^8.0.0",
-		"prettier": "^3.0.3"
+		"prettier": "^3.0.3",
+		"react-test-renderer": "19.3.1"
 	},
 	"private": true,
 	"jest": {
 		"preset": "jest-expo",
-		"transformIgnorePatterns": [
-			"node_modules/(?!((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@unimodules/.*|unimodules|sentry-expo|native-base|react-native-svg)"
-		],
 		"collectCoverage": true,
 		"collectCoverageFrom": [
 			"**/*.{ts,tsx}",

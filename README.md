@@ -4,8 +4,8 @@
 
 ### Môi trường
 
--   Nodejs 18+ (https://nodejs.org/en/ hoặc https://github.com/nvm-sh/nvm)
--   npm 9+
+- Nodejs 18+ (https://nodejs.org/en/ hoặc https://github.com/nvm-sh/nvm)
+- npm 9+
 
 ### Biến môi trường
 
@@ -47,17 +47,17 @@ Lưu ý: nếu bạn không phải thành viên của zitsoftware trên expo.dev
 
 Tham khảo: https://docs.expo.dev/eas-update/introduction/
 
--   Cài đặt eas cli
+- Cài đặt eas cli
 
     ```sh
     npm i -g eas-cli
     ```
 
--   Đăng nhập vào tài khoản expo
+- Đăng nhập vào tài khoản expo
     ```sh
     eas login
     ```
--   Build
+- Build
 
     ```sh
     eas build
@@ -73,13 +73,13 @@ Tham khảo: https://docs.expo.dev/eas-update/introduction/
 
 Tham khảo: https://reactnative.dev/docs/environment-setup
 
--   Prebuild
+- Prebuild
 
     ```sh
     npx expo prebuild
     ```
 
--   Build
+- Build
 
     ```sh
     npx react-native buil-android
