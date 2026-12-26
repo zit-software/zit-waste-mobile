@@ -17,7 +17,7 @@
 		"postinstall": "patch-package"
 	},
 	"dependencies": {
-		"@expo-google-fonts/montserrat": "^0.2.3",
+		"@expo-google-fonts/montserrat": "^0.4.0",
 		"@expo/vector-icons": "^14.0.0",
 		"@expo/webpack-config": "^19.0.0",
 		"@tensorflow/tfjs": "^4.11.0",
