@@ -1,5 +1,5 @@
-npm run testFinal
+pnpm run testFinal
 
-npm run format
+pnpm run format
 
 git add .
